@@ -18,8 +18,7 @@ The Morse decoder uses a timer and counter to measure how long the input signal 
 | wg | Detects a word gap |
 
 ### Block Diagram
-
-[![Morse Decoder Block Diagram](lab10-block-diagram.png)](https://github.com/jmasangkay/ECE3300-Lab10/blob/main/Diagrams/lab10%20-%20decoder-application-diagram.png)
+[[![Morse Decoder Block Diagram](lab10-block-diagram.png)](https://github.com/jmasangkay/ECE3300-Lab10/blob/main/Diagrams/lab10%20-%20decoder-application-diagram.png)
 
 
 ### Simulation Results
@@ -40,7 +39,7 @@ The Morse decoder is connected to a 5-bit shift register and a 3-bit counter. An
 
 ### Application Block Diagram
 
-![Morse Decoder Application](lab10-decoder-application-diagram.png)
+
 
 ### Simulation Results
 
