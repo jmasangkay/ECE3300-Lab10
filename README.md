@@ -46,7 +46,7 @@ The Morse decoder is connected to a 5-bit shift register and a 3-bit counter. An
 The testbench verifies the shift register, counter, automatic reset, and manual reset functionality.
 
 [![Part 2 Simulation](lab10-part2-simulation.png)](https://github.com/jmasangkay/ECE3300-Lab10/blob/main/Simulation/Simulation_Lab%2010/Screenshot%202026-12-09%20165407.png)
-[![Part 2 Simulation](lab10-part2-simulation.png)]()
+[![Part 2 Simulation](lab10-part2-simulation.png)](https://github.com/jmasangkay/ECE3300-Lab10/blob/main/Simulation/Simulation_Lab%2010/Screenshot%202026-12-09%20165417.png)
 
 ## FPGA Implementation
 
