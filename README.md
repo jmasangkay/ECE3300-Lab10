@@ -25,8 +25,8 @@ The Morse decoder uses a timer and counter to measure how long the input signal 
 
 The testbench verifies dot detection, dash detection, letter gaps, word gaps, and invalid button presses.
 
-![Part 1 Simulation](lab10-part1-simulation.png)
-
+[![Part 1 Simulation](lab10-part1-simulation.png)](https://github.com/jmasangkay/ECE3300-Lab10/blob/main/Simulation/Simulation_Lab%2010/Screenshot%202026-12-09%20165029.png)
+[![Part 1 Simulation](lab10-part1-simulation.png)]()
 ## Part 2 - Morse Decoder Application
 
 The Morse decoder is connected to a 5-bit shift register and a 3-bit counter. An XOR gate generates the enable signal whenever a dot or dash is detected.
