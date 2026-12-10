@@ -19,7 +19,8 @@ The Morse decoder uses a timer and counter to measure how long the input signal 
 
 ### Block Diagram
 
-![Morse Decoder Block Diagram](lab10-block-diagram.png)
+[![Morse Decoder Block Diagram](lab10-block-diagram.png)](https://github.com/jmasangkay/ECE3300-Lab10/blob/main/Diagrams/lab10%20-%20decoder-application-diagram.png)
+
 
 ### Simulation Results
 
