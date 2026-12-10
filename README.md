@@ -39,6 +39,7 @@ The Morse decoder is connected to a 5-bit shift register and a 3-bit counter. An
 
 ### Application Block Diagram
 
+![Morse Decoder Application](lab10-decoder-application-diagram.png)
 
 
 ### Simulation Results
