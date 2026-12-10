@@ -2,11 +2,11 @@
 
 ## Overview
 
-The purpose of this lab is to design and implement a Morse code decoder using Verilog and the Nexys A7-100T FPGA board. The decoder identifies dots, dashes, letter gaps, and word gaps based on the duration of an input signal.
+This lab focuses on designing and implementing a Morse code decoder using Verilog and the Nexys A7-100T FPGA board.
 
 ## Part 1 - Morse Decoder
 
-The Morse decoder uses a timer and counter to measure how long the input signal is asserted or released. The base unit of time is 50 ms.
+The Morse decoder uses a timer and counter to measure the duration of an input signal. Each unit of time represents 50 ms.
 
 ### Output Signals
 
@@ -18,39 +18,47 @@ The Morse decoder uses a timer and counter to measure how long the input signal 
 | wg | Detects a word gap |
 
 ### Block Diagram
-[[![Morse Decoder Block Diagram](lab10-block-diagram.png)](https://github.com/jmasangkay/ECE3300-Lab10/blob/main/Diagrams/lab10%20-%20decoder-application-diagram.png)
 
+![Morse Decoder Block Diagram](./Diagrams/lab10-block-diagram.png)
 
 ### Simulation Results
 
-The testbench verifies dot detection, dash detection, letter gaps, word gaps, and invalid button presses.
+**Testbench: morse_decoder_tb.v**
 
-[![Part 1 Simulation](lab10-part1-simulation.png)](https://github.com/jmasangkay/ECE3300-Lab10/blob/main/Simulation/Simulation_Lab%2010/Screenshot%202026-12-09%20165029.png)
-[![Part 1 Simulation](lab10-part1-simulation.png)](https://github.com/jmasangkay/ECE3300-Lab10/blob/main/Simulation/Simulation_Lab%2010/Screenshot%202026-12-09%20165041.png)
+![Simulation 1](./Simulation/Simulation_Lab%2010/Screenshot%202026-12-09%20165029.png)
+
+![Simulation 2](./Simulation/Simulation_Lab%2010/Screenshot%202026-12-09%20165041.png)
+
+Part 1 does not require FPGA implementation.
+
+---
+
 ## Part 2 - Morse Decoder Application
 
-The Morse decoder is connected to a 5-bit shift register and a 3-bit counter. An XOR gate generates the enable signal whenever a dot or dash is detected.
+The Morse decoder is connected to a 5-bit shift register and a 3-bit counter. An XOR gate enables the shift register and counter whenever a dot or dash is detected.
 
 - A dot is stored as 0.
 - A dash is stored as 1.
 - The shift register stores the five most recent symbols.
-- The counter tracks the number of symbols entered.
 - The counter automatically resets after five symbols.
 
-### Application Block Diagram
+### Block Diagram
 
-![Morse Decoder Application](lab10-decoder-application-diagram.png)(https://github.com/jmasangkay/ECE3300-Lab10/blob/main/Diagrams/lab10%20-%20decoder-application-diagram.png)
+![Morse Decoder Application Diagram](./Diagrams/lab10%20-%20decoder-application-diagram.png)
 
 ### Simulation Results
 
-The testbench verifies the shift register, counter, automatic reset, and manual reset functionality.
+**Testbench: morse_decoder_app_tb.v**
 
-[![Part 2 Simulation](lab10-part2-simulation.png)](https://github.com/jmasangkay/ECE3300-Lab10/blob/main/Simulation/Simulation_Lab%2010/Screenshot%202026-12-09%20165407.png)
-[![Part 2 Simulation](lab10-part2-simulation.png)](https://github.com/jmasangkay/ECE3300-Lab10/blob/main/Simulation/Simulation_Lab%2010/Screenshot%202026-12-09%20165417.png)
+![Simulation 3](./Simulation/Simulation_Lab%2010/Screenshot%202026-12-09%20165407.png)
+
+![Simulation 4](./Simulation/Simulation_Lab%2010/Screenshot%202026-12-09%20165417.png)
+
+---
 
 ## FPGA Implementation
 
-The design was implemented and tested on the Nexys A7-100T FPGA board.
+The Morse decoder application was implemented and tested on the Nexys A7-100T FPGA board.
 
 ### Board Controls
 
@@ -58,9 +66,9 @@ The design was implemented and tested on the Nexys A7-100T FPGA board.
 |---|---|
 | BTNC | Enter dots and dashes |
 | BTND | Reset the system |
-| AN0-AN4 | Display the shift register |
+| AN0-AN4 | Display shift register |
 | AN5-AN6 | Unused |
-| AN7 | Display the counter |
+| AN7 | Display counter |
 
 ### FPGA Testing
 
@@ -77,25 +85,26 @@ The design was implemented and tested on the Nexys A7-100T FPGA board.
 
 [Watch Lab 10 FPGA Demonstration](https://drive.google.com/file/d/1h73cTo2r2B8sbivu9WkVPW1CXURLJVPy/view?usp=drivesdk)
 
+---
+
 ## Verilog Files
 
 | File | Description |
 |---|---|
-| morse_decoder.v | Morse code timing and detection logic |
-| morse_decoder_tb.v | Morse decoder testbench |
-| morse_decoder_app.v | Shift register and counter implementation |
-| morse_decoder_app_tb.v | Application testbench |
-| morse_decoder_top.v | FPGA implementation and seven-segment display |
-| XDC constraints file | FPGA pin assignments |
+| morse_decoder.v | Morse decoder design |
+| morse_decoder_tb.v | Part 1 testbench |
+| morse_decoder_app.v | Shift register and counter design |
+| morse_decoder_app_tb.v | Part 2 testbench |
+| morse_decoder_top.v | FPGA top module |
+| XDC Constraints | FPGA pin assignments |
 
 ## Tools Used
 
 - Vivado 2022.2
 - Verilog HDL
 - Nexys A7-100T FPGA
-- Vivado Behavioral Simulation
 - GitHub
 
 ## Conclusion
 
-The Morse decoder was successfully designed, simulated, and implemented on the FPGA. The physical board correctly detected dots and dashes, stored the symbols in a shift register, and displayed the symbol count. This lab demonstrated the use of timers, counters, shift registers, XOR logic, and seven-segment displays in digital system design.
+The Morse decoder was successfully designed, simulated, and implemented on the FPGA. The system detects dots and dashes, stores the symbols in a shift register, and displays the symbol count using the seven-segment display.
